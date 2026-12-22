@@ -7,7 +7,7 @@
 #
 
 cmake_minimum_required(VERSION 3.20)
-project(pdbsql VERSION 0.0.8 LANGUAGES C CXX)
+project(pdbsql VERSION 0.0.9 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -134,7 +134,7 @@ else()
     include(FetchContent)
     FetchContent_Declare(libxsql
         GIT_REPOSITORY https://github.com/0xeb/libxsql.git
-        GIT_TAG        v1.0.25
+        GIT_TAG        v1.0.28
         GIT_SHALLOW    TRUE
     )
     FetchContent_MakeAvailable(libxsql)
@@ -157,8 +157,8 @@ if(PDBSQL_WITH_MCP)
         include(FetchContent)
         FetchContent_Declare(fastmcpp
             GIT_REPOSITORY https://github.com/0xeb/fastmcpp.git
-            GIT_TAG        main
-            GIT_SHALLOW    TRUE
+            # Pinned to a reviewed fastmcpp commit. A SHA cannot be shallow-cloned.
+            GIT_TAG        29144985f51f41247584efe0c9cd2064de01b6fa
         )
         FetchContent_MakeAvailable(fastmcpp)
     endif()
